@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Day</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        text-align: center;
+    }
+
+    #firstpage {
+        background: pink;
+        height: 100vh;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    #yesBtn {
+        background: lightgreen;
+    }
+
+    #noBtn {
+        background: lightcoral;
+    }
+
+    #secondpage {
+        display: none;
+        background: lavender;
+        height: 100vh;
+        text-align: center;
+        padding-top: 50px;
+    }
+</style>
+</head>
+<body>
+
+<div id="firstpage">
+    <h1>Monish Mathivanan<br>Will You Be My Valentine?</h1>
+    <button id="noBtn">No</button>
+    <button id="yesBtn">Yes</button>
+    <br><br>
+    <img src="beating-heart.gif" width="150">
+</div>
+
+<div id="secondpage">
+     <h2>Happy Valentine's Day!</h2>
+    <video id="valVideo" width="250" height="500" controls>
+        <source src="VDvid.mp4" type="video/mp4">
+    </video>
+
+
+</div>
+
+<script>
+let yesSize = 16;
+let noMessages = [
+    "No",
+    "Are you sure?",
+    "Are you Realllllllllyyyyyyy sure",
+    "But we literally kissed",
+    "Don't be like this",
+    "You don't have a choice bitch"
+];
+let noIndex = 0;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+noBtn.addEventListener("click", function() {
+    yesSize += 20;
+    yesBtn.style.fontSize = yesSize + "px";
+
+    if (noIndex < noMessages.length - 1) {
+        noIndex++;
+    }
+    noBtn.textContent = noMessages[noIndex];
+});
+
+yesBtn.addEventListener("click", function() {
+    document.getElementById("firstpage").style.display = "none";
+    document.getElementById("secondpage").style.display = "block";
+    document.getElementById("valVideo").play();
+});
+</script>
+
+</body>
+</html>
